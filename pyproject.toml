@@ -47,7 +47,11 @@ also_copy = ["src/feed_commons"]
 pytest_add_cli_args_test_selection = ["-m", "not network", "tests/"]
 
 [tool.vulture]
-min_confidence = 80
+# Dead code (python-uv pack).
+# ignore_names: NormalizedItem is a TypedDict (keys are read by string), and HTMLParser calls handle_data.
+paths = ["src"]
+min_confidence = 60
+ignore_names = ["guid", "pub_date", "description_excerpt", "handle_data"]
 
 [tool.ruff]
 line-length = 100
