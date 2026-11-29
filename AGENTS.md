@@ -8,7 +8,7 @@ Run each gate from the repo root before you say a task is done. CI and `.githook
 
 - Core: `bash scripts/core-validate.sh` (file size, names, complexity, function length, parameters, nesting, duplication).
 - GitHub Actions: `bash scripts/gha-validate.sh` (pins, permissions, actionlint, zizmor).
-- Python: `bash scripts/py-validate.sh`. It runs `uv run --locked` for `ruff check .`, `ruff format --check .`, `mypy src` and `pytest -q`.
+- Python: `bash scripts/py-validate.sh`. It runs `uv run --locked` for `ruff check .`, `ruff format --check .`, `vulture`, `mypy src` and `pytest -q`.
 - Shell: `bash scripts/shell-validate.sh` (bash -n, shellcheck, shfmt, bats).
 - Writing: `bash scripts/writing-validate.sh` (Vale on changed files).
 - Install the gate tools once: `bash scripts/install-gate-tools.sh`, then put `~/.cache/feed-commons-gates/bin` on `PATH`. Every download is checksum-pinned.
