@@ -5,7 +5,7 @@ Read `CLAUDE.md` for what this repo is. This repo is public: put no hostname, IP
 
 ## Commands
 
-- The gates: `bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain`. CI runs the same list. Add `py` once the gate bundle ships its noqa check (1.3.4 omits it); the `ci` job runs ruff and pytest until then. The first run downloads the bundle pinned in `.gates-pin`.
+- The gates: `bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain py`. CI runs the same list. The first run downloads the bundle pinned in `.gates-pin`.
 - Install: `uv sync` (dev group included). Run anything with `uv run <command>`. Never `pip install` into the environment.
 - Set up once per clone: `scripts/install-hooks.sh`. The pre-commit hook runs the gates. The pre-push hook scans history with gitleaks. Never commit with `--no-verify`.
 - Add a dependency: `uv add <pkg>`, or `uv add --dev <pkg>`. Ask before adding a production dependency. Commit `uv.lock`.
