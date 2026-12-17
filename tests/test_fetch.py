@@ -58,6 +58,7 @@ def test_fetch_feed_bytes_rejects_http_scheme_without_network_call(httpserver):
     # Deliberately no expect_request() configured: if a real request were
     # made, pytest-httpserver would either raise or log it. We assert
     # neither happens.
+    httpserver.clear_log()  # the server is shared, so earlier tests leave requests in its log
     url = httpserver.url_for("/feed.xml")  # http://localhost:PORT/feed.xml
     assert url.startswith("http://")
 
@@ -105,6 +106,12 @@ def test_fetch_feed_bytes_raises_timeout(httpserver):
         fetch_feed_bytes(url, 0.2)
     assert exc_info.value.code == "timeout"
 
+    # The handler is still sleeping. Wait until the shared server has logged it, so the entry
+    # cannot land in a later test's request log.
+    deadline = time.monotonic() + 5
+    while not httpserver.log and time.monotonic() < deadline:
+        time.sleep(0.05)
+
 
 # --- AC4: non-2xx status -> http_error ------------------------------------
 
@@ -149,6 +156,7 @@ def test_fetch_feed_bytes_raises_network_error_on_connection_refused():
 
 
 def test_fetch_feed_bytes_does_not_follow_redirect(httpserver):
+    httpserver.clear_log()  # the server is shared, so earlier tests leave requests in its log
     httpserver.expect_request("/redirect").respond_with_data(
         "", status=302, headers={"Location": "http://evil.example.com/"}
     )

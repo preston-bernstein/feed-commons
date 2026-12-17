@@ -1,6 +1,7 @@
 ---
 name: verify
 description: How to run this repo's real surface locally — venv setup, and a macOS mutmut fork-crash workaround
+source: local
 ---
 
 # feed-commons — local verify recipe

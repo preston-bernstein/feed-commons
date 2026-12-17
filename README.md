@@ -2,7 +2,7 @@
 
 feed-commons is a Python library that fetches one public RSS or Atom feed and returns its items in one fixed shape. Home lab projects share it so each one does not write its own feed poller.
 
-It stores nothing, removes no duplicates, and runs no schedule. Each caller does those jobs itself. `CONTRACT.md` lists the design rules.
+It stores nothing, removes no duplicates, and runs no schedule. Each caller does those jobs itself. `docs/CONTRACT.md` lists the design rules.
 
 ## Use it from Python
 
@@ -63,14 +63,13 @@ A failed poll raises `PollError`. Its `code` is one of `timeout`, `invalid_url`,
 
 1. Clone the repo and run `cd feed-commons`.
 2. Run `uv sync`.
-3. Run `bash scripts/install-gate-tools.sh`, then put `~/.cache/feed-commons-gates/bin` on `PATH`.
-4. Run `bash scripts/py-validate.sh`. The other gates are listed in `AGENTS.md`.
-5. Run `scripts/install-hooks.sh` once per clone. It turns on the git hooks and needs `gitleaks`.
+3. Run `bash scripts/gates.sh run py`. The other gates are listed in `AGENTS.md`.
+4. Run `scripts/install-hooks.sh` once per clone. It turns on the git hooks and needs `gitleaks`.
 
 ## Where things live
 
 - `src/feed_commons/poll.py`: the `poll` function.
 - `src/feed_commons/fetch.py`, `parse.py`, `normalize.py`: fetch, parse, and shape the feed.
 - `src/feed_commons/cli.py`: the command line entry point.
-- `CONTRACT.md`: design rules.
+- `docs/CONTRACT.md`: design rules.
 - `docs/poll-submodule/`: the spec for `poll`.
