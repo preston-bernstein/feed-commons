@@ -8,3 +8,6 @@ mutants/
 .env
 .env.*
 !.env.example
+.hypothesis/
+coverage.xml
+.coverage

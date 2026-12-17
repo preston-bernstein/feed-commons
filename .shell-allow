@@ -1,1 +1,0 @@
-scripts/*-validate.sh vendored pack gate scripts, copied unchanged; they are not shfmt or shellcheck clean
