@@ -1,4 +1,13 @@
 {
+ "dev": [
+  "ast-serialize@0.13.1",
+  "librt@0.17.0",
+  "mypy-extensions@1.2.0",
+  "mypy@2.4.1",
+  "pathspec@1.1.1",
+  "types-requests@2.33.0.20261030"
+ ],
+ "distribution": "shipped",
  "generated_by": "supply-chain-licenses.py",
  "lockfile": "uv.lock",
  "packages": {
@@ -46,5 +55,5 @@
   "vulture@2.16": "MIT",
   "werkzeug@3.1.9": "BSD-3-Clause"
  },
- "schema": 1
+ "schema": 2
 }
