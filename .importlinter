@@ -1,0 +1,43 @@
+# Dependency contract for the core-logic gate (import-linter). `lint-imports` runs it from the repo root.
+# Layers, bottom to top: errors and normalize, fetch and parse, poll, then the CLI entry points.
+# The pure core is normalize and parse: plain functions that turn feed data into records, with no network or database edge.
+# Only standard-library packages (folders with __init__.py) are named besides feed_commons: the bundle's lint-imports cannot import requests.
+[importlinter]
+root_packages =
+    feed_commons
+    urllib
+    http
+    sqlite3
+include_external_packages = True
+exclude_type_checking_imports = True
+
+[importlinter:contract:cl-core-no-io]
+name = cl-core-no-io: the pure core imports no network, database or edge module
+type = forbidden
+source_modules =
+    feed_commons.normalize
+    feed_commons.parse
+forbidden_modules =
+    feed_commons.__main__
+    feed_commons.cli
+    feed_commons.fetch
+    feed_commons.poll
+    urllib
+    http
+    sqlite3
+
+[importlinter:contract:cl-deps-inward]
+name = cl-deps-inward: each layer imports only the layers below it, and modules in one layer do not import each other
+type = layers
+layers =
+    feed_commons.__main__
+    feed_commons.cli
+    feed_commons.poll
+    feed_commons.fetch | feed_commons.parse
+    feed_commons.errors | feed_commons.normalize
+
+[importlinter:contract:cl-no-cycles]
+name = cl-no-cycles: sibling modules do not import each other in a loop
+type = acyclic_siblings
+ancestors =
+    feed_commons
