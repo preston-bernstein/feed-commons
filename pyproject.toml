@@ -8,7 +8,7 @@ dependencies = ["requests>=2.31.0,<3", "feedparser>=6.0.11,<7"]
 [project.optional-dependencies]
 # The shared CI installs these extras (pip install -e ".[...]"). Keep them next to the dependency group.
 test = ["pytest>=8", "pytest-httpserver", "pytest-randomly>=3.15", "hypothesis>=6.100", "pytest-cov>=5.0"]
-dev = ["ruff==0.16.1", "vulture>=2.16", "mutmut>=3"]
+dev = ["ruff==0.17.8", "vulture>=2.16", "mutmut>=3"]
 
 [dependency-groups]
 dev = [
@@ -17,7 +17,7 @@ dev = [
     "pytest-randomly>=3.15",
     "hypothesis>=6.100",
     "pytest-cov>=5.0",
-    "ruff==0.16.1",
+    "ruff==0.17.8",
     "mypy>=1.10",
     "types-requests",
     "vulture>=2.16",
